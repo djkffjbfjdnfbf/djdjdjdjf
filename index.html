@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171323">
+<title>hi lyana ♡</title>
+<style>
+  :root { color-scheme: dark; --pink:#f3a6cf; --pink2:#d879ad; --ink:#171323; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:#fff;
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(ellipse at 18% 18%, rgba(119,78,145,.24), transparent 38%),
+      radial-gradient(ellipse at 82% 78%, rgba(194,91,151,.15), transparent 40%),
+      linear-gradient(145deg,#100e1a,#21172c 55%,#130f20);
+  }
+  body:before {
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.42;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),
+      radial-gradient(1.5px 1.5px at 76% 14%,#f7cbe4 98%,transparent),
+      radial-gradient(1px 1px at 32% 72%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 88% 62%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 58% 42%,#eac6f5 98%,transparent),
+      radial-gradient(1px 1px at 8% 86%,#fff 98%,transparent);
+    background-size: 290px 260px;
+  }
+  .sparkle { position:fixed; color:#f6c7e4; opacity:.5; pointer-events:none; animation:twinkle 3s ease-in-out infinite alternate; }
+  .s1{top:12%;left:12%}.s2{top:22%;right:13%;animation-delay:1s}.s3{bottom:17%;left:17%;animation-delay:1.7s}.s4{bottom:24%;right:12%;animation-delay:.6s}
+  @keyframes twinkle { from{transform:scale(.75);opacity:.2}to{transform:scale(1.25);opacity:.8} }
+  main { min-height:100svh; display:grid; place-items:center; padding:28px 18px; position:relative; z-index:1; }
+  .screen { display:none; width:min(100%,520px); text-align:center; animation:appear .65s ease both; }
+  .screen.active { display:block; }
+  @keyframes appear { from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)} }
+  .eyebrow { color:#d7b4dc; letter-spacing:.22em; font-size:.68rem; text-transform:uppercase; margin-bottom:18px; }
+  h1 { font-size:clamp(2.2rem,9vw,3.8rem); line-height:1.05; margin:0 0 22px; font-weight:650; letter-spacing:-.045em; }
+  .intro-copy { color:#eaddea; font-size:1.04rem; line-height:1.85; max-width:440px; margin:0 auto 30px; }
+  .small-copy { color:#e7d8e9; font-size:1rem; line-height:1.7; margin:0 auto 28px; }
+  button {
+    border:0; border-radius:999px; padding:14px 27px; color:#271629;
+    background:linear-gradient(135deg,#f6c3df,#dc91bd); font:600 1rem Georgia, "Times New Roman", serif;
+    font-size:1rem; cursor:pointer; box-shadow:0 8px 30px rgba(224,139,190,.2);
+    transition:transform .2s, box-shadow .2s;
+  }
+  button:hover { transform:translateY(-2px); box-shadow:0 11px 34px rgba(224,139,190,.32); }
+  button:active { transform:scale(.97); }
+  .heart-area { display:grid; justify-items:center; gap:20px; margin:8px 0 24px; }
+  .heart-button { background:none; box-shadow:none; padding:0; border-radius:24px; line-height:0; filter:drop-shadow(0 0 16px rgba(241,126,185,.12)); touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .heart-button:hover { background:none; box-shadow:none; filter:drop-shadow(0 0 20px rgba(241,126,185,.2)); }
+  .heart-button svg { width:min(58vw,230px); height:auto; overflow:visible; }
+  .heart-outline { fill:rgba(255,255,255,.025); stroke:#edacd0; stroke-width:2.5; }
+  .heart-fill { fill:url(#heartGradient); clip-path:inset(100% 0 0 0); transition:clip-path .5s cubic-bezier(.2,.8,.2,1); }
+  .heart-button.pulse svg { animation:pulse .38s ease; }
+  @keyframes pulse { 0%,100%{filter:brightness(1)}45%{filter:brightness(1.18)} }
+  .counter { color:#f1c5df; font-size:.95rem; letter-spacing:.08em; }
+  .progress-track { width:min(230px,65vw); height:5px; background:rgba(255,255,255,.13); border-radius:20px; overflow:hidden; }
+  .progress-fill { width:0%; height:100%; background:linear-gradient(90deg,#d879ad,#ffc9e6); transition:width .4s ease; border-radius:20px; }
+  .hint { color:#bdaec7; font-size:.82rem; margin-top:3px; }
+  .initials-wrap { position:relative; width:230px; height:230px; margin:0 auto 22px; display:grid; place-items:center; }
+  .final-heart { width:100%; filter:drop-shadow(0 0 20px rgba(241,126,185,.45)); animation:heartIn .9s cubic-bezier(.2,.9,.2,1) both; }
+  @keyframes heartIn { from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1} }
+  .initials { position:absolute; font-size:2.5rem; font-weight:700; color:#fff5fb; text-shadow:0 0 18px #f28fc3; letter-spacing:.04em; animation:appear .9s .25s both; }
+  .final-note { color:#eaddea; margin:0 auto 28px; }
+  .letter-card {
+    text-align:left; padding:clamp(24px,6vw,36px); border:1px solid rgba(246,190,222,.25);
+    border-radius:24px; background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
+    box-shadow:0 18px 60px rgba(0,0,0,.2); backdrop-filter:blur(10px);
+  }
+  .letter-card h2 { color:#f4b9d8; text-align:center; font-size:1.55rem; margin:0 0 24px; }
+  .letter-card p { color:#f5eaf3; line-height:1.9; font-size:1.02rem; margin:0; white-space:pre-line; }
+  .signature { text-align:center; color:#f4b9d8; font-size:1.35rem; margin-top:28px; letter-spacing:.06em; }
+  .tiny { color:#a99bb4; font-size:.72rem; margin-top:28px; }
+  .floating { position:fixed; pointer-events:none; z-index:5; color:#f5a9d0; animation:floatUp 1.8s ease-out forwards; }
+  @keyframes floatUp { from{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}to{transform:translateY(-170px) scale(1.3) rotate(18deg);opacity:0} }
+  @media (max-width:380px) { .intro-copy{font-size:.98rem}.letter-card p{font-size:.96rem} }
+  @media (prefers-reduced-motion: reduce) { *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important} }
+</style>
+</head>
+<body>
+<span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><span class="sparkle s3">✦</span><span class="sparkle s4">✧</span>
+<main>
+  <section class="screen active" id="intro">
+    <div class="eyebrow">a little </div>
+    <h1>hi lyana.</h1>
+    <p class="intro-copy">ich hab das hier für dich eigentlich schon als wir noch was hatten gemacht aber hat iwie nie gepasst dir das zu schicken.. war auch iwie cringe ka aber idk wenn ich mir schon die mühe gemacht hab</p>
+    <button id="openBtn">öffnen ♡</button>
+  </section>
+
+  <section class="screen" id="heartScreen">
+    <div class="eyebrow">just for you</div>
+    <h1>♡</h1>
+    <p class="small-copy">klick das herz 10 mal :)</p>
+    <div class="heart-area">
+      <button class="heart-button" id="heartBtn" aria-label="Herz anklicken">
+        <svg viewBox="0 0 200 185" role="img" aria-label="Herz">
+          <defs>
+            <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffcae5"/><stop offset="100%" stop-color="#d96da9"/>
+            </linearGradient>
+          </defs>
+          <path class="heart-outline" d="M100 170 C82 153 13 106 13 55 C13 9 72 -1 100 39 C128 -1 187 9 187 55 C187 106 118 153 100 170Z"/>
+          <path class="heart-fill" id="heartFill" d="M100 170 C82 153 13 106 13 55 C13 9 72 -1 100 39 C128 -1 187 9 187 55 C187 106 118 153 100 170Z"/>
+        </svg>
+      </button>
+      <div class="counter" id="counter">0 / 10</div>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+      <div class="hint" id="hint">noch 10 klicks ♡</div>
+    </div>
+  </section>
+
+  <section class="screen" id="initialsScreen">
+    <div class="eyebrow">♡</div>
+    <div class="initials-wrap">
+      <svg class="final-heart" viewBox="0 0 200 185" aria-hidden="true">
+        <defs><linearGradient id="finalGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffcce7"/><stop offset="100%" stop-color="#d96da9"/></linearGradient></defs>
+        <path fill="url(#finalGradient)" d="M100 170 C82 153 13 106 13 55 C13 9 72 -1 100 39 C128 -1 187 9 187 55 C187 106 118 153 100 170Z"/>
+      </svg>
+      <div class="initials">L + A</div>
+    </div>
+    <p class="final-note">♡</p>
+    <button id="letterBtn">noch was ♡</button>
+  </section>
+
+  <section class="screen" id="letterScreen">
+    <div class="letter-card">
+      <h2>für dich lyana ❤️</h2>
+      <p>lyana ich liebe dich. du hast mir so sehr geholfen weisst du. vllt hattest du nie das gefühl aber du bist was ganz besonderes für mich. ich wünschte ich könnte dich jetzt schon rl sehen aber egal das wird schon irgendwann. ich weiss nichtmal was ich sagen soll hhqaahah. hab noch nie mich so wohl bei einem menschen gefühlt. danke für alles</p>
+      <div class="signature">L + A ❤️</div>
+    </div>
+    <div class="tiny">♡</div>
+  </section>
+</main>
+<script>
+  const screens = [...document.querySelectorAll('.screen')];
+  function show(id) {
+    screens.forEach(s => s.classList.toggle('active', s.id === id));
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('openBtn').addEventListener('click', () => show('heartScreen'));
+
+  let clicks = 0;
+  const heartBtn = document.getElementById('heartBtn');
+  const heartFill = document.getElementById('heartFill');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const hint = document.getElementById('hint');
+
+  function burstHearts() {
+    const symbols = ['♡','♥','✧','♡','♥'];
+    for (let i=0;i<18;i++) {
+      const el = document.createElement('span');
+      el.className = 'floating';
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = (window.innerWidth/2 + (Math.random()-.5)*190) + 'px';
+      el.style.top = (window.innerHeight/2 + (Math.random()-.5)*100) + 'px';
+      el.style.fontSize = (14 + Math.random()*17) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1900);
+    }
+  }
+
+  heartBtn.addEventListener('click', () => {
+    if (clicks >= 10) return;
+    clicks++;
+    const percent = clicks * 10;
+    heartFill.style.clipPath = `inset(${100-percent}% 0 0 0)`;
+    counter.textContent = `${clicks} / 10`;
+    progress.style.width = `${percent}%`;
+    hint.textContent = clicks === 10 ? '♡' : `noch ${10-clicks} klicks ♡`;
+    heartBtn.classList.remove('pulse');
+    void heartBtn.offsetWidth;
+    heartBtn.classList.add('pulse');
+    if (clicks === 10) {
+      heartBtn.disabled = true;
+      setTimeout(() => {
+        burstHearts();
+        show('initialsScreen');
+      }, 650);
+    }
+  });
+  document.getElementById('letterBtn').addEventListener('click', () => show('letterScreen'));
+</script>
+</body>
+</html>
